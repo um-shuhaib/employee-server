@@ -16,7 +16,13 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from rest_framework.routers import DefaultRouter
+from employeeApp import views
+
+Router=DefaultRouter()
+Router.register("employee",views.EmployeeViewSet,basename="employee")
+
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-]
+]+Router.urls
